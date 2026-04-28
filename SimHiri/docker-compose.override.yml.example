@@ -1,0 +1,38 @@
+# docker-compose.override.yml.example
+#
+# Kopiatu fitxategi hau docker-compose.override.yml bezala
+# garapen moduarekin lan egiteko hot-reload-rekin.
+#
+# docker-compose.override.yml automatikoki kargatzen da
+# docker-compose.yml-rekin batera.
+
+services:
+  frontend:
+    # Vite dev server hot-reload-rekin (nginx ordez)
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    command: npm run dev -- --host
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:5000
+
+  backend:
+    # Flask debug moduan hot-reload-rekin
+    command: flask run --host=0.0.0.0 --port=5000 --debug
+    volumes:
+      - ./backend:/app
+      - /app/__pycache__
+    environment:
+      - DEBUG=true
+      - FLASK_ENV=development
+      - APP_ENV=development
+
+  ai-service:
+    # FastAPI auto-reload-rekin
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 5001
+    volumes:
+      - ./ai-service:/app
+      - /app/__pycache__

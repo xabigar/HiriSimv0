@@ -1,0 +1,16 @@
+# Garapen Dockerfile (hot-reload-erako)
+FROM node:20
+
+WORKDIR /app
+
+# Dependentz iak instalatu
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# Kode guztia kopiatu
+COPY . .
+
+EXPOSE 3000
+
+# Dev server abiarazi
+CMD ["npm", "run", "dev", "--", "--host"]

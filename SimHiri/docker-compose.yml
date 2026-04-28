@@ -1,0 +1,76 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - simhiri-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - APP_ENV=production
+      - APP_HOST=0.0.0.0
+      - APP_PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/simhiri
+      - AI_SERVICE_URL=http://ai-service:5001
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRATION_HOURS=24
+      - FRONTEND_ORIGIN=http://localhost:3000
+      - AI_REQUEST_TIMEOUT=30
+    depends_on:
+      - mongo
+      - ai-service
+    networks:
+      - simhiri-network
+    restart: unless-stopped
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL_PRIMARY=${GROQ_MODEL_PRIMARY:-llama-3.3-70b-versatile}
+      - GROQ_MODEL_FALLBACK=${GROQ_MODEL_FALLBACK:-llama-3.1-8b-instant}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_MODEL_PRIMARY=${GITHUB_MODEL_PRIMARY:-gpt-4o-mini}
+      - GITHUB_MODEL_FALLBACK=${GITHUB_MODEL_FALLBACK:-meta/llama-3.1-8b-instruct}
+      - AI_SERVICE_PORT=5001
+      - AI_REQUEST_TIMEOUT=30
+    networks:
+      - simhiri-network
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - simhiri-network
+    restart: unless-stopped
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo_data:
+    driver: local
+
+networks:
+  simhiri-network:
+    driver: bridge

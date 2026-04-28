@@ -1,0 +1,236 @@
+/* =============================================
+   SimHiri — Estilo Globalak
+   ============================================= */
+
+:root {
+  /* Oinarri koloreak */
+  --color-bg:          #1a1a2e;
+  --color-bg-panel:    #16213e;
+  --color-bg-card:     #0f3460;
+  --color-border:      #2a4a7f;
+  --color-text:        #e0e0e0;
+  --color-text-muted:  #8a9bb5;
+  --color-accent:      #e94560;
+
+  /* Zona koloreak */
+  --color-residential: #4caf50;
+  --color-commercial:  #2196f3;
+  --color-industrial:  #ffeb3b;
+  --color-road:        #888;
+  --color-power-line:  #ffd700;
+  --color-water-pipe:  #00bcd4;
+  --color-rail:        #555;
+
+  /* Egoera koloreak */
+  --color-success:  #4caf50;
+  --color-warning:  #ff9800;
+  --color-danger:   #f44336;
+  --color-info:     #2196f3;
+
+  /* Tamainak */
+  --radius:     6px;
+  --radius-lg:  12px;
+  --panel-w:    260px;
+  --hud-h:      52px;
+  --toolbar-w:  56px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 13px;
+  transition: background 0.15s, transform 0.1s;
+}
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 8px 18px;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { background: #c73652; }
+
+.btn-secondary {
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  padding: 8px 18px;
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--color-border); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 6px 12px;
+}
+.btn-ghost:hover { color: var(--color-text); background: rgba(255,255,255,0.06); }
+
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+  padding: 6px 14px;
+}
+.btn-danger:hover:not(:disabled) { background: #c62828; }
+
+/* Inputs */
+input, select, textarea {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus { border-color: var(--color-info); }
+
+/* Panels */
+.panel {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.panel-header {
+  background: var(--color-bg-card);
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.panel-body { padding: 12px; }
+
+/* Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-border);
+  height: 4px;
+  border-radius: 2px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--color-info);
+  cursor: pointer;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Utils */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 4px; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.mt-1 { margin-top: 4px; }
+.mt-2 { margin-top: 8px; }
+.w-full { width: 100%; }
+.text-sm { font-size: 12px; }
+.text-xs { font-size: 11px; }
+.text-muted { color: var(--color-text-muted); }
+.text-success { color: var(--color-success); }
+.text-danger { color: var(--color-danger); }
+.text-warning { color: var(--color-warning); }
+.mono { font-family: 'Consolas', 'Courier New', monospace; }
+
+/* Page layouts (outside game) */
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+}
+.auth-card {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  width: 100%;
+  max-width: 400px;
+}
+.auth-card h1 { font-size: 22px; margin-bottom: 6px; }
+.auth-card .subtitle { color: var(--color-text-muted); font-size: 13px; margin-bottom: 24px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 12px; color: var(--color-text-muted); margin-bottom: 6px; }
+.form-error { color: var(--color-danger); font-size: 12px; margin-top: 8px; }
+
+/* Tooltip */
+.tooltip-container { position: relative; display: inline-block; }
+.tooltip-box {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 999;
+}
+.tooltip-container:hover .tooltip-box { opacity: 1; }
+
+/* Modal backdrop */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500;
+}
+.modal-box {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 560px;
+  width: 90%;
+}
